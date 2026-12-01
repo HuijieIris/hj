@@ -52,7 +52,7 @@ def material(name,color,emission=0):
 board=material('HJ. forest enamel',(.025,.065,.035));ink=material('HJ. warm ivory',(.82,.76,.56),.2)
 font_path=pathlib.Path('/System/Library/Fonts/Supplemental/Songti.ttc')
 font=bpy.data.fonts.load(str(font_path)) if font_path.exists() else None
-signs=[('HJ. 印刷所',(-9,3,-3.44),(4.42,.72)),('档 案 馆',(-1.25,2.95,-3.98),(2.19,.62)),('工 坊 车 库',(-9.25,2.68,6.66),(3.32,.63)),('慢变量AI',(-3.05,2.64,5.92),(2.52,.61)),('邮 局',(4.75,2.96,6.45),(2.25,.63)),('灵 感 放 映 厅',(7,2.82,-1.90),(4.5,.49)),("Huijie’s Space · 好奇小镇",(0,-.55,12.13),(5.4,.58))]
+signs=[('HJ. 印刷所',(-9,3,-3.44),(4.42,.72)),('档 案 馆',(-1.25,2.95,-3.98),(2.19,.62)),('工 坊 车 库',(-9.25,2.68,6.66),(3.32,.63)),('艾瑞斯AI',(-3.05,2.64,5.92),(2.52,.61)),('邮 局',(4.75,2.96,6.45),(2.25,.63)),('灵 感 放 映 厅',(7,2.82,-1.90),(4.5,.49)),("Huijie’s Space · 好奇小镇",(0,-.55,12.13),(5.4,.58))]
 for text,location,size in signs:
  bpy.ops.mesh.primitive_plane_add(size=1,location=pos(*location),rotation=(math.pi/2,0,0));plane=bpy.context.object;plane.name='HJ. sign';plane.scale=(size[0],size[1],1);plane.data.materials.append(board)
  curve=bpy.data.curves.new('HJ. lettering','FONT');curve.body=text;curve.align_x='CENTER';curve.align_y='CENTER';curve.size=size[1]*.59

@@ -43,34 +43,72 @@ function channelsContent() {
 function safeExternal(value) {
   try { const target = new URL(value); return ['https:','http:'].includes(target.protocol) ? target.href : ''; } catch { return ''; }
 }
-function emptyContent(type) {
-  const items=type==='resume'?p.experiences:p.projects;
-  if(items.length){
-    return `<div class="${type==='resume'?'experience-list':'project-list'}">${items.map((item,i)=>{
-      const target=safeExternal(item.url);
-      return `<article class="future-entry"><span class="mono">${String(i+1).padStart(2,'0')}${item.period?' / '+esc(L(item.period)):''}</span><h3>${esc(L(item.title))}</h3>${item.description?`<p>${esc(L(item.description))}</p>`:''}${target?`<a class="text-link" href="${esc(target)}" target="_blank" rel="noreferrer">${lang==='zh'?'查看':'View'} ↗</a>`:''}</article>`;
-    }).join('')}</div>`;
-  }
-  if(type==='resume') return '<div class="archive-blank" aria-label="'+(lang==='zh'?'经历栏目，暂留空白':'Experience section, left blank')+'"><span class="archive-line"></span><span class="archive-line"></span><span class="archive-line"></span></div>';
-  return `<div class="project-empty"><span class="project-corner mono">HJ. / OPEN WORKSHOP</span><div class="waiting-graphic" aria-hidden="true"><span></span><span></span><span></span></div><p class="serif">${t.empty}</p><span class="muted">${t.emptyEn}</span><span class="project-bottom mono">STAY CURIOUS. KEEP CREATING.</span></div>`;
+function externalLink(value, label) {
+  const target = safeExternal(value);
+  return target ? `<a class="text-link" href="${esc(target)}" target="_blank" rel="noreferrer">${label} ${arrow}</a>` : '';
+}
+function projectCards() {
+  return `<div class="workshop-projects">${p.projects.map((project, index) => {
+    const image = project.image ? new URL('assets/projects/' + project.image, ROOT).pathname : '';
+    return `<article class="workshop-project${index === 0 ? ' workshop-featured' : ''}" id="${esc(project.id)}">
+      <div class="workshop-copy">
+        <p class="workshop-label mono"><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${esc(L(project.category))}</p>
+        <h3>${esc(L(project.title))}</h3>
+        <p class="workshop-description">${esc(L(project.description))}</p>
+        <ul class="workshop-tags">${project.tags.map(tag => `<li>${esc(tag)}</li>`).join('')}</ul>
+      </div>
+      ${image ? `<figure class="workshop-media"><img src="${esc(image)}" alt="${esc(L(project.imageAlt))}" loading="lazy"></figure>` : ''}
+    </article>`;
+  }).join('')}</div>`;
+}
+function hackathonContent() {
+  const gallery = `<div class="event-gallery">${p.eventPhotos.map(photo => {
+    const image = new URL('assets/hackathons/' + photo.image, ROOT).pathname;
+    return `<a href="${esc(image)}" target="_blank" rel="noreferrer">
+      <img src="${esc(image)}" alt="${esc(L(photo.alt))}" loading="lazy">
+    </a>`;
+  }).join('')}</div>`;
+  if (!p.experiences.length) return gallery;
+  return `${gallery}<div class="project-list">${p.experiences.map(event => {
+    const project = p.projects.find(item => item.id === event.projectId);
+    return `<article class="portfolio-project">
+      ${event.image ? `<img src="${esc(new URL('assets/hackathons/' + event.image, ROOT).pathname)}" alt="${esc(L(event.imageAlt || event.title))}" loading="lazy">` : ''}
+      <div class="portfolio-project-copy">
+        ${event.period ? `<span class="mono">${esc(L(event.period))}</span>` : ''}
+        <h3>${esc(L(event.title))}</h3>
+        <p>${esc(L(event.description))}</p>
+        <div class="portfolio-links">
+          ${project ? `<a class="text-link" href="${url('projects/#' + project.id)}">${lang === 'zh' ? '查看作品' : 'View project'} ${arrow}</a>` : ''}
+          ${externalLink(event.url, lang === 'zh' ? '活动链接' : 'Event link')}
+        </div>
+      </div>
+    </article>`;
+  }).join('')}</div>`;
 }
 function articleCards(compact=false){
  return `<div class="article-container ${compact?'article-container-compact':''}">${p.articles.map((article,index)=>`<article class="article-entry"><div class="article-meta"><span class="mono">NO. ${String(index+1).padStart(2,'0')}</span><span>${esc(L(article.platform))}</span></div><h3><a href="${esc(article.url)}" target="_blank" rel="noreferrer">${esc(L(article.title))}</a></h3><div class="article-actions"><a class="text-link" href="${esc(article.url)}" target="_blank" rel="noreferrer">${lang==='zh'?'阅读全文':'Read article'} ↗</a><button class="copy-article" data-copy="${esc(article.url)}">${lang==='zh'?'复制链接':'Copy link'} ⧉</button></div></article>`).join('')}</div>`;
 }
 function writingContent() {
   const pub=p.publication;
-  return `<div class="publication"><div class="publication-cover"><div class="publication-top mono"><span>HJ. PRESS</span><span>AI & BEYOND</span></div><div class="publication-cover-title">${lang==='zh'?'慢变量<br><em>AI</em>':'Slow<br>Variables<em>AI & BEYOND</em>'}</div><div class="publication-bottom"><span>${lang==='zh'?'技术在加速，<br>思考不必赶路。':pub.slogan.en}</span><span class="cover-seal">慢<br>思</span></div></div><div class="publication-copy"><div class="eyebrow">${t.platform}</div><h3>${esc(lang==='zh'?pub.zh:pub.en)}</h3><p class="publication-role">${esc(L(pub.role))}</p><blockquote>${esc(L(pub.slogan))}</blockquote>${paragraphs(L(pub.intro))}<div class="publication-actions"><button class="button button-outline" data-copy="慢变量AI">${t.pubCopy} <span aria-hidden="true">⧉</span></button><span class="muted">${lang==='zh'?'在微信中搜索「慢变量AI」':'Search “慢变量AI” in WeChat'}</span></div></div></div><div class="writing-directions">${pub.directions.map((d,i)=>`<div class="direction"><span class="mono">0${i+1}</span><h3>${esc(d[lang][0])}</h3><p>${esc(d[lang][1])}</p></div>`).join('')}</div>${articleCards()}`;
+  return `<div class="publication"><div class="publication-cover"><div class="publication-top mono"><span>HJ. PRESS</span><span>AI & BEYOND</span></div><div class="publication-cover-title">${lang==='zh'?'艾瑞斯<br><em>AI</em>':'Iris<em>AI</em>'}</div><div class="publication-bottom"><span>${lang==='zh'?'技术在加速，<br>思考不必赶路。':pub.slogan.en}</span><span class="cover-seal">艾<br>瑞</span></div></div><div class="publication-copy"><div class="eyebrow">${t.platform}</div><h3>${esc(lang==='zh'?pub.zh:pub.en)}</h3><p class="publication-role">${esc(L(pub.role))}</p><blockquote>${esc(L(pub.slogan))}</blockquote>${paragraphs(L(pub.intro))}<div class="publication-actions"><button class="button button-outline" data-copy="艾瑞斯AI">${t.pubCopy} <span aria-hidden="true">⧉</span></button><span class="muted">${lang==='zh'?'在微信中搜索「艾瑞斯AI」':'Search “艾瑞斯AI” in WeChat'}</span></div></div></div><div class="writing-directions">${pub.directions.map((d,i)=>`<div class="direction"><span class="mono">0${i+1}</span><h3>${esc(d[lang][0])}</h3><p>${esc(d[lang][1])}</p></div>`).join('')}</div>${articleCards()}`;
 }
 function contactContent() {
-  return `<div class="contact-grid"><div class="contact-intro"><h3>Let's<br><em>Connect.</em></h3>${paragraphs(L(p.contact))}</div><div class="postcard"><div class="postcard-top"><span class="mono">POST CARD / ${t.postcard}</span><span class="postmark" aria-hidden="true">HUIJIE’S SPACE<br>好奇小镇 · HJ.<br>✳ ${year} ✳</span></div><div class="postcard-body"><div class="letter"><p>${t.hello}</p><p>${t.cardLine1}<br>${t.cardLine2}</p><p class="letter-signature">${t.cardFrom}</p></div><div class="postcard-address">${stamp()}<span class="mono">${t.sendTo}</span><strong>${esc(L(p.nickname))} / HJ.</strong><span>${t.platform}</span><button class="publication-address" data-copy="慢变量AI"><span>慢变量AI</span><small>${t.pubCopy} ⧉</small></button></div></div></div></div>`;
+  return `<div class="contact-grid"><div class="contact-intro"><h3>Let's<br><em>Connect.</em></h3>${paragraphs(L(p.contact))}</div><div class="postcard"><div class="postcard-top"><span class="mono">POST CARD / ${t.postcard}</span><span class="postmark" aria-hidden="true">HUIJIE’S SPACE<br>好奇小镇 · HJ.<br>✳ ${year} ✳</span></div><div class="postcard-body"><div class="letter"><p>${t.hello}</p><p>${t.cardLine1}<br>${t.cardLine2}</p><p class="letter-signature">${t.cardFrom}</p></div><div class="postcard-address">${stamp()}<span class="mono">${t.sendTo}</span><strong>${esc(L(p.nickname))} / HJ.</strong><span>${t.platform}</span><button class="publication-address" data-copy="艾瑞斯AI"><span>艾瑞斯AI</span><small>${t.pubCopy} ⧉</small></button></div></div></div></div>`;
 }
 function homePage() {
-  return `<section class="home-hero container"><div class="hero-copy"><div class="eyebrow">${t.heroKicker}</div><div class="hero-title-wrap"><h1 class="display-title" aria-label="${esc(L(p.name))}">${halftone(lang==='zh'?'李慧洁':'Huijie')}${halftone(lang==='zh'?'HJ.':'Li')}</h1>${stamp('hero-stamp')}</div><p class="hero-intro">${t.heroIntro}</p><p class="hero-slogan">${lang==='zh'?p.sloganZh:p.slogan}</p><div class="button-row"><a class="button button-primary desktop-only" href="${url('drive/')}">${t.driveCta} ${arrow}</a><a class="button button-outline" href="#contact">${t.connect} ${arrow}</a></div></div>${town()}</section><div class="marquee" aria-hidden="true"><div>${Array.from({length:4},()=>`<span>AI</span><i>✳</i><span>AGENTS</span><i>✳</i><span>CURIOSITY</span><i>✳</i><span>CREATE</span><i>✳</i><span>THINK</span><i>✳</i><span>WRITE</span><i>✳</i><span class="beijing-clock"></span><i>✳</i>`).join('')}</div></div><div class="container home-sections"><section id="about" class="content-section reveal">${sectionHead('about','About',t.about,'01')}${aboutContent()}</section><section id="channels" class="content-section reveal">${sectionHead('channels','A space for ideas',t.channels,'02')}${channelsContent()}</section><section id="resume" class="content-section reveal">${sectionHead('resume','Experience',t.experience,'03',t.experienceLink)}${emptyContent('resume')}</section><section id="writing" class="content-section reveal">${sectionHead('writing','Writing',t.writing,'04',t.writingLink)}${writingContent()}</section><section id="projects" class="content-section reveal">${sectionHead('projects','Projects',t.projects,'05',t.projectsLink)}${emptyContent('projects')}</section><section id="contact" class="content-section reveal">${sectionHead('contact','Contact',t.contact,'06')}${contactContent()}</section></div>`;
+  return `<section class="home-hero container"><div class="hero-copy"><div class="eyebrow">${t.heroKicker}</div><div class="hero-title-wrap"><h1 class="display-title" aria-label="${esc(L(p.name))}">${halftone(lang==='zh'?'李慧洁':'Huijie')}${halftone(lang==='zh'?'HJ.':'Li')}</h1>${stamp('hero-stamp')}</div><p class="hero-intro">${t.heroIntro}</p><div class="button-row"><a class="button button-primary" href="#projects">${lang === 'zh' ? '看我的作品' : 'See my work'} ↓</a><a class="button button-outline desktop-only" href="${url('drive/')}">${t.driveCta} ${arrow}</a><a class="button button-outline mobile-town-link" href="#town-map">${lang === 'zh' ? '逛好奇小镇' : 'Explore the town'} ↓</a></div></div><div class="hero-town" id="town-map">${town()}</div></section><div class="marquee" aria-hidden="true"><div>${Array.from({length:4},()=>`<span>AI</span><i>✳</i><span>AGENTS</span><i>✳</i><span>CURIOSITY</span><i>✳</i><span>CREATE</span><i>✳</i><span>THINK</span><i>✳</i><span>WRITE</span><i>✳</i><span class="beijing-clock"></span><i>✳</i>`).join('')}</div></div><div class="container home-sections">
+    <section id="writing" class="content-section reveal">${sectionHead('writing','Writing',lang === 'zh' ? p.publication.zh : p.publication.en,'01',t.writingLink)}${articleCards()}</section>
+    <section id="about" class="content-section reveal">${sectionHead('about','About',t.about,'02')}${aboutContent()}</section>
+    <section id="projects" class="content-section reveal">${sectionHead('projects','Projects',t.projects,'03',t.projectsLink)}${projectCards()}</section>
+    <section id="resume" class="content-section reveal">${sectionHead('resume','Hackathons',t.experience,'04',t.experienceLink)}${hackathonContent()}</section>
+    <section id="contact" class="content-section reveal">${sectionHead('contact','Contact',t.contact,'05')}${contactContent()}</section>
+    <section id="channels" class="content-section reveal">${sectionHead('channels','A space for ideas',t.channels,'06')}${channelsContent()}</section>
+  </div>`;
 }
 function detailPage() {
-  const renderers={about:()=>aboutContent(true), projects:()=>emptyContent('projects'), resume:()=>emptyContent('resume'), writing:writingContent, contact:contactContent};
+  const renderers={about:()=>aboutContent(true), projects:projectCards, resume:hackathonContent, writing:writingContent, contact:contactContent};
   const titles={about:t.about, projects:t.projects, resume:t.experience, writing:t.writing, contact:t.contact};
-  const english={about:'About',projects:'Projects',resume:'Experience',writing:'Writing',contact:'Contact'};
+  const english={about:'About',projects:'Projects',resume:'Hackathons',writing:'Writing',contact:'Contact'};
   return `<section class="detail-page container"><div class="detail-heading"><a class="back-link mono" href="${home()}">← ${t.backHome}</a><div class="eyebrow">${english[route]}</div><h1>${route==='about'?(lang==='zh'?'关于李慧洁':'About Huijie'):titles[route]}</h1></div>${renderers[route]()}</section>`;
 }
 function drivePage() {
@@ -168,7 +206,7 @@ async function initDrive(){
    current.addEventListener('nodeactive',event=>{const b=buildings.find(b=>b.id===event.detail.nodeId);document.querySelector('.drive-prompt').textContent=b?`${t.near} ${b[lang][0]} · ${t.viewHint}`:'';});
    current.addEventListener('nodeselected',event=>{
     const id=event.detail.nodeId,b=buildings.find(b=>b.id===id);document.querySelector('[data-panel-eyebrow]').textContent=`${t.visiting} · ${b[lang][1]}`;document.querySelector('[data-panel-title]').textContent=b[lang][0];
-    const content={about:paragraphs(L(p.about)),resume:`<div class="dialog-empty" aria-label="${lang==='zh'?'经历暂留空白':'Experience left blank'}"></div>`,projects:`<p class="serif">${t.empty}</p>`,writing:`<blockquote>${esc(L(p.publication.slogan))}</blockquote>${articleCards(true)}`,contact:paragraphs(L(p.contact))+`<p>${t.platform} · 慢变量AI</p><button class="button button-outline" data-copy="慢变量AI">${t.pubCopy} ⧉</button>`,channels:`<p>${esc(L(p.townIntro))}</p><p>${L(p.keywords).map(esc).join(' · ')}</p>`};
+    const content={about:paragraphs(L(p.about)),resume:`<p>${lang === 'zh' ? '查看黑客松和北京 AI 活动的现场照片。' : 'See photos from hackathons and AI events in Beijing.'}</p>`,projects:`<ul>${p.projects.map(project => `<li>${esc(L(project.title))}</li>`).join('')}</ul>`,writing:`<blockquote>${esc(L(p.publication.slogan))}</blockquote>${articleCards(true)}`,contact:paragraphs(L(p.contact))+`<p>${t.platform} · 艾瑞斯AI</p><button class="button button-outline" data-copy="艾瑞斯AI">${t.pubCopy} ⧉</button>`,channels:`<p>${esc(L(p.townIntro))}</p><p>${L(p.keywords).map(esc).join(' · ')}</p>`};
     document.querySelector('[data-panel-body]').innerHTML=content[id];document.querySelector('[data-panel-link]').href=home(id);lastFocus=document.activeElement;panel.hidden=false;document.body.classList.add('card-open');
     current.setPaused(true);if(!current.auto?.tour)document.querySelector('.dialog-close').focus({preventScroll:true});
    });

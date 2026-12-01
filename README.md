@@ -34,14 +34,14 @@ npm run dev
 - 手机端适配；驾驶页随窄屏或减少动态效果偏好切换为六个直接入口，清理实时场景。
 - 驾驶信息使用非模态侧边纸卡，支持 Esc、焦点恢复、文章跳转与卡内复制。
 - 公众号名称复制；不显示未提供的邮箱、社交地址和统计数字。
-- 经历保留空白结构；项目只显示占位文案；四篇已确认的微信文章提供全文跳转与链接复制，不编写摘要或封面。
+- 项目区展示五个作品的文字介绍；黑客松与活动栏目展示四张北京活动现场照片；首页和文章页都展示四篇精选微信文章。
 - 3D 模型与程序都存储在本地，无远程 CDN、数据统计或账号服务。
 
 ## 更新内容
 
-`content.js` 是个人资料与双语内容配置。`projects`、`experiences`、`links` 当前为空；`articles` 已录入四篇真实微信文章，按用户提供顺序对应标题和链接。
+`content.js` 是个人资料与双语内容配置。`projects` 包含五个项目，`eventPhotos` 保存活动相册，`experiences` 用于补充有文字和作品链接的活动条目，`articles` 包含四篇微信文章。
 
-项目和经历条目支持 `title`、`description`（中文/英文对象），可选 `url`、`period`。文章条目支持 `title`、`platform`、`url`（标题及平台为中英文对象）。有真实内容后填入相应数组，会出现在现有容器中。
+项目条目使用 `id`、`title`、`description`、`category` 和 `tags`，可选 `image` 和 `imageAlt`。项目图放在 `assets/projects/`。黑客松条目使用 `title`、`description`，可选 `period`、`image`、`imageAlt`、`url` 和对应项目的 `projectId`，照片放在 `assets/hackathons/`。文本字段可填写中英文对象。文章条目支持 `title`、`platform`、`url`（标题及平台为中英文对象）。
 
 ```js
 {

@@ -14,10 +14,10 @@ export const profile = {
   town: { zh: '好奇小镇', en: "Huijie's Space" },
   townIntro: { zh: '一个由好奇心构建的小世界，收藏灵感、想象力与尚未发生的可能。', en: 'A little world built on curiosity, home to inspiration, imagination, and possibilities yet to unfold.' },
   publication: {
-    zh: '慢变量AI', en: 'Slow Variables · AI & Beyond',
+    zh: '艾瑞斯AI', en: 'Iris AI',
     role: { zh: '公众号主理人 / 科技写作者', en: 'WeChat Publication Creator / Tech Writer' },
     slogan: { zh: '技术在加速，思考不必赶路。', en: 'Technology moves fast. Thought can take its time.' },
-    intro: { zh: ['「慢变量AI」是我记录 AI 技术与独立思考的地方。', '关注大模型、Agent、AI 产品与科技趋势，也关注技术发展背后人与社会的变化。', '希望在快速变化的时代，保持好奇，慢慢形成自己的判断。'], en: ['Slow Variables is where I write about AI and think things through independently.', 'I follow large language models, agents, AI products, and technology trends — alongside the people and social changes behind them.', 'In a fast-changing world, I hope to stay curious and take the time to form my own perspective.'] },
+    intro: { zh: ['「艾瑞斯AI」是我记录 AI 技术与独立思考的地方。', '关注大模型、Agent、AI 产品与科技趋势，也关注技术发展背后人与社会的变化。', '希望在快速变化的时代，保持好奇，慢慢形成自己的判断。'], en: ['Iris AI is where I write about AI and think things through independently.', 'I follow large language models, agents, AI products, and technology trends — alongside the people and social changes behind them.', 'In a fast-changing world, I hope to stay curious and take the time to form my own perspective.'] },
     directions: [
       { zh: ['AI 前沿', '大模型、Agent 与技术趋势'], en: ['AI frontiers', 'Models, agents, and emerging technologies'] },
       { zh: ['产品观察', '有趣的 AI 产品与创新应用'], en: ['Product notes', 'Interesting AI products and creative applications'] },
@@ -32,77 +32,134 @@ export const profile = {
   // Add only links and addresses you want to make public.
   links: [],
   articles: [
-  {
-    "title": {
-      "zh": "DeepSeek和MiniMax正面交锋：便宜的AI，真的更划算吗？",
-      "en": "DeepSeek vs. MiniMax: Is cheaper AI really better value?"
+    {
+      "title": {
+        "zh": "实测！李飞飞世界模型正式开放，我试着在悬崖上造了一座古寺",
+        "en": "I tried Fei-Fei Li’s world model and built an ancient temple on a cliff"
+      },
+      "url": "https://mp.weixin.qq.com/s/IG7U5hnSZsBujLRRKZ65OQ",
+      "platform": {
+        "zh": "微信公众号 · 艾瑞斯AI",
+        "en": "WECHAT · IRIS AI"
+      }
     },
-    "url": "https://mp.weixin.qq.com/s/-7A6BenYm8seHDT0keUjEQ",
-    "platform": {
-      "zh": "微信公众号 · 慢变量AI",
-      "en": "WECHAT · SLOW VARIABLES"
-    }
-  },
-  {
-    "title": {
-      "zh": "AI已经可以自主写代码，大学四年究竟应该学什么？",
-      "en": "AI can already code on its own. What should four years at university teach us?"
+    {
+      "title": {
+        "zh": "黎曼猜想被AI证明，对人类的未来究竟意味着什么？",
+        "en": "What would an AI proof of the Riemann hypothesis mean for humanity?"
+      },
+      "url": "https://mp.weixin.qq.com/s/N-nXdZm5JQVw7fULfBngdQ",
+      "platform": {
+        "zh": "微信公众号 · 艾瑞斯AI",
+        "en": "WECHAT · IRIS AI"
+      }
     },
-    "url": "https://mp.weixin.qq.com/s/yjDNopiw4RT6CGZwwFwl-Q",
-    "platform": {
-      "zh": "微信公众号 · 慢变量AI",
-      "en": "WECHAT · SLOW VARIABLES"
-    }
-  },
-  {
-    "title": {
-      "zh": "每天刷红果2小时，我们离《娱乐至死》还有多远？",
-      "en": "Two hours of Hongguo a day: How close are we to Amusing Ourselves to Death?"
+    {
+      "title": {
+        "zh": "20岁小伙动用250个AI，竟然把整个地球搬进了《我的世界》！",
+        "en": "How a 20-year-old used 250 AI agents to bring Earth into Minecraft"
+      },
+      "url": "https://mp.weixin.qq.com/s/LOmDK5uuOT5ap0Z4BGqe2Q",
+      "platform": {
+        "zh": "微信公众号 · 艾瑞斯AI",
+        "en": "WECHAT · IRIS AI"
+      }
     },
-    "url": "https://mp.weixin.qq.com/s/63wP56oHuWgKfjFgUZLOzA",
-    "platform": {
-      "zh": "微信公众号 · 慢变量AI",
-      "en": "WECHAT · SLOW VARIABLES"
+    {
+      "title": {
+        "zh": "全网疯抢邀请码的「小豆」，到底有多好玩？",
+        "en": "I tried Xiaodou, the invite-only app everyone wants to play"
+      },
+      "url": "https://mp.weixin.qq.com/s/a_w6VSFEnoi9nN1srGfSUg",
+      "platform": {
+        "zh": "微信公众号 · 艾瑞斯AI",
+        "en": "WECHAT · IRIS AI"
+      }
     }
-  },
-  {
-    "title": {
-      "zh": "DeepSeek让AI指挥AI，看完技术原文我反而后背发凉",
-      "en": "DeepSeek lets AI direct AI. Reading the technical paper gave me chills."
+  ],
+  projects: [
+    {
+      id: 'xiuplay',
+      title: { zh: 'XiuPlay.ai', en: 'XiuPlay.ai' },
+      category: { zh: '游戏创作 Agent', en: 'Game creation agent' },
+      description: {
+        zh: '从一句游戏点子出发，由桌面 Agent 协助构建、检查并交付可玩的 Web 或 Godot 游戏。',
+        en: 'A desktop agent that builds and reviews playable Web or Godot games from a single idea.'
+      },
+      tags: ['Codex App Server', 'Godot 4']
     },
-    "url": "https://mp.weixin.qq.com/s/TY5RQpJ6Zyw6dyVXN6H_3g",
-    "platform": {
-      "zh": "微信公众号 · 慢变量AI",
-      "en": "WECHAT · SLOW VARIABLES"
+    {
+      id: 'personal-agent',
+      title: { zh: '有点进步 · Personal Agent', en: 'Personal Agent' },
+      category: { zh: '个人助理', en: 'Personal assistant' },
+      description: {
+        zh: '有长期记忆的个人助理，能记录偏好、起草内容和安排提醒。涉及外部操作时，会先发出确认卡。',
+        en: 'An assistant with long-term memory for preferences, drafts, and reminders. It requests confirmation before external actions.'
+      },
+      tags: ['LangGraph', 'FastAPI']
+    },
+    {
+      id: 'ai-clip-agent',
+      title: { zh: 'AI 智切', en: 'AI Clip Agent' },
+      category: { zh: '视频创作工作台', en: 'Video editing workspace' },
+      description: {
+        zh: '从长视频中识别高光，支持人工精修、中文包装和成片确认，最后批量导出 MP4。',
+        en: 'Find highlights in long videos, refine clips, apply Chinese-language layouts, review the results, and export MP4s in batches.'
+      },
+      tags: ['AI Highlights', 'FFmpeg']
+    },
+    {
+      id: 'cyber-sansa-temple',
+      title: { zh: '赛博山寺', en: 'Cyber Sansa Temple' },
+      category: { zh: '3D 交互实验', en: 'Interactive 3D study' },
+      description: {
+        zh: '一个可本地运行的中文 3D 佛寺实验，包含可漫游的法堂、多人共处、问心席和许愿树。',
+        en: 'A locally run 3D temple study with a walkable hall, multiplayer presence, a fortune-drawing area, and a wishing tree.'
+      },
+      tags: ['Three.js', 'WebSocket']
+    },
+    {
+      id: 'nuanyu-analytics',
+      title: { zh: '暖屿 · Agent 分析后台', en: 'Nuanyu · Agent Analytics' },
+      category: { zh: 'AI 质量与用户行为', en: 'AI quality and user behavior' },
+      description: {
+        zh: '为 AI 产品汇集埋点、回看异常对话、跟踪留存和转化漏斗，并区分用户与会话统计口径。',
+        en: 'Collect product events, review problematic conversations, and track retention and conversion while distinguishing users from sessions.'
+      },
+      tags: ['Next.js', 'PostgreSQL']
     }
-  }
-],
-  projects: [],
+  ],
+  eventPhotos: [
+    { image: 'build-night-sign.jpg', alt: { zh: 'Grok Bot Build Night Beijing 的活动指示屏', en: 'Grok Bot Build Night Beijing event sign' } },
+    { image: 'build-night-room.jpg', alt: { zh: 'Grok Bot Build Night Beijing 的台上分享与观众', en: 'Speakers and attendees at Grok Bot Build Night Beijing' } },
+    { image: 'ai-panel.jpg', alt: { zh: '北京活动现场关于 AI 终端与智能硬件的圆桌讨论', en: 'Panel discussion on AI devices and smart hardware in Beijing' } },
+    { image: 'robotics-pitch.jpg', alt: { zh: '北京活动现场的机器人项目路演', en: 'A robotics project pitch at a Beijing event' } }
+  ],
   experiences: []
 };
 export const buildings = [
   {id:'about', zh:['印刷所','关于我'], en:['The Print House','About me']},
-  {id:'resume', zh:['档案馆','经历'], en:['The Archive','Experience']},
+  {id:'resume', zh:['档案馆','黑客松现场'], en:['The Archive','Hackathons']},
   {id:'projects', zh:['工坊车库','项目'], en:['The Workshop','Projects']},
-  {id:'writing', zh:['慢变量书报亭','慢变量AI'], en:['Slow Variables','Writing']},
+  {id:'writing', zh:['艾瑞斯书报亭','艾瑞斯AI'], en:['Iris AI','Writing']},
   {id:'contact', zh:['邮局','联系'], en:['The Post Office','Connect']},
   {id:'channels', zh:['灵感放映厅','灵感空间'], en:['The Screening Room','Inspiration']}
 ];
 export const words = {
   zh: {
-    nav:['入口','探索','主页','关于','项目','文章','经历','联系'], switch:'中文 / EN',
+    nav:['入口','探索','主页','关于','项目','文章','黑客松','联系'], switch:'中文 / EN',
     gateKicker:'检票口 · 请选一张票', gateIntro:'选择一条路线，走进我的个人小镇：直接看主页，或者开车探索。',
     tearHint:'点击撕票，开启这段旅程',
-    direct:'简明模式', directDesc:'直接进入主页，认识我、慢变量AI，以及正在酝酿的想法。', directCta:'进入主页',
+    direct:'简明模式', directDesc:'直接进入主页，认识我、艾瑞斯AI，以及正在酝酿的想法。', directCta:'进入主页',
     drive:'探索模式', driveDesc:'开一辆橙色小车，逛逛好奇小镇的六间小屋。', driveCta:'开车逛好奇小镇',
     reading:'阅读票', driving:'驾驶票', station:'站点', duration:'约 3 分钟', seat:'座位 随意', desktop:'仅限桌面',
     remember:'记住我的选择', remembered:'已记住', continue:'继续进入', choose:'重新选择', clear:'清除选择',
-    heroKicker:'个人空间 · AI 探索 · 科技写作', heroIntro:'探索 AI，记录灵感，把有趣的想法变成现实。', connect:'联系我',
+    heroKicker:'个人空间 · AI 探索 · 科技写作', heroIntro:'我做 AI 项目、参加黑客松，也在「艾瑞斯AI」写我对技术和产品的观察。', connect:'联系我',
     day:'昼', night:'夜', townCaption:'六栋小屋，收藏我的好奇心。点一间，进去看看。', townScale:'HJ. · 北京时间，同步昼夜',
     about:'关于', aboutLink:'看完整关于页', channels:'灵感空间', channelsIntro:'AI、Agent、创造力、好奇心、独立思考。',
-    experience:'经历', experienceLink:'打开经历页', projects:'项目', projectsLink:'打开项目页', writing:'文章', writingLink:'看文章页',
+    experience:'黑客松与活动现场', experienceLink:'查看黑客松', projects:'项目', projectsLink:'打开项目页', writing:'文章', writingLink:'看文章页',
     empty:'有趣的事情，正在发生。', emptyEn:'Something interesting is on the way.',
-    platform:'微信公众号', pubCopy:'复制公众号名称', copied:'已复制', copyFailed:'请手动复制：慢变量AI',
+    platform:'微信公众号', pubCopy:'复制公众号名称', copied:'已复制', copyFailed:'请手动复制：艾瑞斯AI',
     contact:'联系', postcard:'明信片', hello:'嗨，慧洁：', cardLine1:'路过你的好奇小镇，', cardLine2:'想和你聊聊 ______ 。', cardFrom:'—— 同样好奇的我', sendTo:'寄给',
     backTop:'回到顶部', colophon:'版权页', imprint:'好奇小镇 · HJ. 出品', craft:'网点、印章与车票，收藏一点创造的痕迹',
     explore:'探索小镇', loading:'正在布置六间小屋…', ready:'小镇准备好了', start:'WASD 开始',
@@ -118,19 +175,19 @@ export const words = {
     notFound:'这条小路还没有通往任何地方。', backHome:'返回主页'
   },
   en: {
-    nav:['Entrance','Explore','Home','About','Projects','Writing','Experience','Connect'], switch:'EN / 中文',
+    nav:['Entrance','Explore','Home','About','Projects','Writing','Hackathons','Connect'], switch:'EN / 中文',
     gateKicker:'TICKET OFFICE · PICK YOUR ROUTE', gateIntro:'Two ways into my little world: read the homepage, or take the scenic drive.',
     tearHint:'Click to tear your ticket',
-    direct:'The direct route', directDesc:'Meet me, discover Slow Variables, and find ideas taking shape.', directCta:'Enter the homepage',
+    direct:'The direct route', directDesc:'Meet me, discover Iris AI, and find ideas taking shape.', directCta:'Enter the homepage',
     drive:'The scenic route', driveDesc:'Take a little orange car around the six houses of my curious town.', driveCta:'Drive around town',
     reading:'READ', driving:'DRIVE', station:'ROUTE', duration:'ABOUT 3 MIN', seat:'SEAT ANYWHERE', desktop:'DESKTOP ONLY',
     remember:'Remember my choice', remembered:'Remembered', continue:'Continue', choose:'Choose again', clear:'Clear choice',
-    heroKicker:'PERSONAL SPACE · AI EXPLORATION · WRITING', heroIntro:'Exploring AI, collecting inspiration, and bringing interesting ideas to life.', connect:'Let’s connect',
+    heroKicker:'PERSONAL SPACE · AI EXPLORATION · WRITING', heroIntro:'I build AI projects, take part in hackathons, and write about technology and products for Iris AI.', connect:'Let’s connect',
     day:'Day', night:'Night', townCaption:'Six little houses, a world of curiosity. Pick a door and step inside.', townScale:'HJ. · BEIJING TIME, DAY & NIGHT',
     about:'About', aboutLink:'More about me', channels:'A space for ideas', channelsIntro:'AI, agents, creativity, curiosity, independent thinking.',
-    experience:'Experience', experienceLink:'Open the archive', projects:'Projects', projectsLink:'Visit the workshop', writing:'Writing', writingLink:'More from Slow Variables',
+    experience:'Hackathons and events', experienceLink:'View hackathons', projects:'Projects', projectsLink:'Visit the workshop', writing:'Writing', writingLink:'More from Iris AI',
     empty:'Something interesting is on the way.', emptyEn:'有趣的事情，正在发生。',
-    platform:'WECHAT PUBLICATION', pubCopy:'Copy publication name', copied:'Copied', copyFailed:'Copy manually: 慢变量AI',
+    platform:'WECHAT PUBLICATION', pubCopy:'Copy publication name', copied:'Copied', copyFailed:'Copy manually: 艾瑞斯AI',
     contact:'Connect', postcard:'POST CARD', hello:'Hi, Huijie,', cardLine1:'I wandered into your little world', cardLine2:'and would love to talk about ______ .', cardFrom:'— A fellow curious mind', sendTo:'TO',
     backTop:'Back to top', colophon:'COLOPHON', imprint:'A LITTLE WORLD BY HJ.', craft:'Halftones, stamps, and tickets. Small traces of making.',
     explore:'Explore the town', loading:'Getting the six houses ready…', ready:'Your little world is ready', start:'WASD · LET’S GO',
